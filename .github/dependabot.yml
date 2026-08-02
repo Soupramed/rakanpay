@@ -1,0 +1,26 @@
+# Dependabot — security.md A06 (Vulnerable & Outdated Components).
+# Membuka PR update rutin agar advisory keamanan tertangani cepat. Aktif otomatis
+# begitu repo ada di GitHub; tak perlu langkah tambahan.
+version: 2
+updates:
+  # Dependency aplikasi Next.js (app/ adalah root proyek npm).
+  - package-ecosystem: npm
+    directory: /app
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: ["dependencies", "security"]
+    # Kelompokkan patch/minor jadi satu PR agar tak membanjiri; major tetap terpisah
+    # supaya perubahan besar (mis. Next major) ditinjau sendiri.
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  # Versi action di workflow CI itu sendiri.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    labels: ["dependencies", "ci"]

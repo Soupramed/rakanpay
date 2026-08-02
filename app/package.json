@@ -1,0 +1,43 @@
+{
+  "name": "app-temp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "preflight": "tsx scripts/preflight.ts",
+    "verify:rls": "tsx scripts/verify-rls.ts",
+    "verify:contact": "tsx scripts/verify-contact.ts",
+    "verify:headers": "tsx scripts/verify-headers.ts",
+    "assert:lighthouse": "tsx scripts/assert-lighthouse.ts",
+    "audit:ci": "npm audit --audit-level=high"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.0",
+    "@supabase/supabase-js": "^2.110.2",
+    "lucide-react": "^1.23.0",
+    "next": "16.2.10",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "resend": "^6.17.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "lighthouse": "^12.8.2",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.0",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "^8.5.16"
+  }
+}
