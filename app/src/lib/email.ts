@@ -12,7 +12,7 @@ export async function sendContactNotification(p: ContactPayload): Promise<{ sent
   const to = process.env.CONTACT_NOTIFY_EMAIL;
   if (!key || !to) return { sent: false };
 
-  const from = process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
+  const from = process.env.CONTACT_FROM_EMAIL || "rakanponselofficial@gmail.com";
   const resend = new Resend(key);
   const esc = (s: string) => s.replace(/</g, "&lt;").replace(/>/g, "&gt;");
   try {
